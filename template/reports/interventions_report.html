@@ -1,0 +1,62 @@
+{% extends "reports/base_report.html" %}
+{% block title %}Intervention Log Report{% endblock %}
+{% block report_title %}Intervention Traceability Report{% endblock %}
+{% block report_subtitle %}FSRP Kenya | Delivered Services Log{% endblock %}
+
+{% block kpis %}
+<div class="kpi-row">
+  <div class="kpi-card">
+    <h4>Total Events</h4>
+    <p>{{ total_events|default:"|" }}</p>
+  </div>
+  <div class="kpi-card">
+    <h4>Unique Farmers</h4>
+    <p>{{ unique_farmers|default:"|" }}</p>
+  </div>
+  <div class="kpi-card">
+    <h4>Interventions</h4>
+    <p>{{ intervention_types|length|default:"|" }}</p>
+  </div>
+  <div class="kpi-card">
+    <h4>Counties Covered</h4>
+    <p>{{ counties_covered|default:"|" }}</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>FUBT</th>
+      <th>Intervention</th>
+      <th>Event Date</th>
+      <th>County</th>
+      <th>Ward</th>
+      <th class="text-end">Quantity</th>
+      <th>Unit</th>
+      <th>Data Source</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for e in events %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td style="font-family: monospace; font-size: 8pt;">{{ e.fubt }}</td>
+      <td>{{ e.intervention_type.name }}</td>
+      <td>{{ e.event_date|date:"d M Y" }}</td>
+      <td>{{ e.county_code }}</td>
+      <td>{{ e.ward|default:"|" }}</td>
+      <td class="text-end">{{ e.quantity|default:"|" }}</td>
+      <td>{{ e.unit|default:"|" }}</td>
+      <td>{{ e.data_source|default:"|" }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="9" class="text-center">No intervention events found matching the filters.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

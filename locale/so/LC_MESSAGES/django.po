@@ -1,0 +1,145 @@
+# Somali (Somali) | FSRP Kenya
+msgid ""
+msgstr ""
+"Project-Id-Version: FSRP Kenya 1.0\n"
+"Language: so\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# --- Navigation & Layout ---
+msgid "Dashboard"
+msgstr "Shaxda Koontaroolka"
+
+msgid "Beneficiaries"
+msgstr "Ka-faa'iidaystayaasha"
+
+msgid "Cooperatives"
+msgstr "Isku-duwaha Iskaashatada"
+
+msgid "Interventions"
+msgstr "Faragelinta"
+
+msgid "Advisories"
+msgstr "Talooyinka"
+
+msgid "Reports"
+msgstr "Warbixinaha"
+
+msgid "Analytics"
+msgstr "Falanqaynta"
+
+msgid "Logout"
+msgstr "Ka bax"
+
+msgid "Login"
+msgstr "Gal"
+
+# --- KPI Labels ---
+msgid "Total Beneficiaries"
+msgstr "Wadarta Ka-faa'iidaystayaasha"
+
+msgid "Service Reach"
+msgstr "Gaaritaanka Adeegga"
+
+msgid "Active SACCOs"
+msgstr "SACCO-yada Firfircoon"
+
+msgid "Active FPOs"
+msgstr "FPO-yada Firfircoon"
+
+msgid "Female"
+msgstr "Dumar"
+
+msgid "Male"
+msgstr "Rag"
+
+msgid "Youth (18-35)"
+msgstr "Dhalinyarada (18-35)"
+
+# --- Interventions ---
+msgid "Vaccination"
+msgstr "Tallaal"
+
+msgid "Soil Sampling"
+msgstr "Muunad qaadashada Ciidda"
+
+msgid "Fertilizer Recommendation"
+msgstr "Talooyinka Bacrinta"
+
+msgid "Market Linkage"
+msgstr "Isku-xirka Suuqa"
+
+msgid "FLID Enrollment"
+msgstr "Diiwaangelinta FLID"
+
+msgid "CIG Membership"
+msgstr "Xubinimada CIG"
+
+msgid "Extension Service"
+msgstr "Adeegga Fidinta"
+
+# --- Status Labels ---
+msgid "Delivered"
+msgstr "La gaarsiiyay"
+
+msgid "Pending"
+msgstr "Sugaya"
+
+msgid "Verified"
+msgstr "La xaqiijiyay"
+
+msgid "Rejected"
+msgstr "La diiday"
+
+msgid "Active"
+msgstr "Firfircoon"
+
+msgid "Inactive"
+msgstr "Aan firfircoonayn"
+
+# --- Reports ---
+msgid "Download Report"
+msgstr "Soo dejiso Warbixinta"
+
+msgid "Report Generated Successfully"
+msgstr "Warbixinta si guul leh ayaa loo soo saaray"
+
+msgid "Export to CSV"
+msgstr "U dhoofi CSV"
+
+msgid "Export to Excel"
+msgstr "U dhoofi Excel"
+
+msgid "This link expires in 24 hours"
+msgstr "Xiriirkan wuxuu dhacayaa 24 saacadood gudahood"
+
+# --- Consent & Privacy ---
+msgid "Data Protection"
+msgstr "Ilaalinta Xogta"
+
+msgid "Privacy Policy"
+msgstr "Siyaasadda Asturnaanta"
+
+msgid "Consent Withdrawn"
+msgstr "Ogolaanshaha waa la qaaday"
+
+msgid "Request Data Erasure"
+msgstr "Codso Tirtirka Xogta"
+
+msgid "Data Subject Request"
+msgstr "Codsi Milkiilaha Xogta"
+
+# --- Errors ---
+msgid "An error occurred"
+msgstr "Khalad ayaa dhacay"
+
+msgid "Access Denied"
+msgstr "Gelitaanka waa la diiday"
+
+msgid "Not Found"
+msgstr "Lama helin"
+
+msgid "Session Expired"
+msgstr "Waqtiga fadhiga wuu dhacay"

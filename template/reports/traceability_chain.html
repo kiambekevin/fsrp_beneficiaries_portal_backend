@@ -1,0 +1,57 @@
+{% extends "reports/base_report.html" %}
+{% block title %}Traceability Chain Report{% endblock %}
+{% block report_title %}Individual Traceability Chain{% endblock %}
+{% block report_subtitle %}FSRP Kenya | Beneficiary Journey{% endblock %}
+
+{% block kpis %}
+<div class="kpi-row">
+  <div class="kpi-card">
+    <h4>Total Interventions</h4>
+    <p>{{ chain.total_interventions|default:"0" }}</p>
+  </div>
+  <div class="kpi-card">
+    <h4>First Contact</h4>
+    <p style="font-size: 12pt;">{{ chain.first_intervention_date|date:"d M Y"|default:"|" }}</p>
+  </div>
+  <div class="kpi-card">
+    <h4>Last Contact</h4>
+    <p style="font-size: 12pt;">{{ chain.last_intervention_date|date:"d M Y"|default:"|" }}</p>
+  </div>
+  <div class="kpi-card">
+    <h4>Organizations</h4>
+    <p>{{ chain.organizations|length|default:"0" }}</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<h3 style="color: #113c25; font-size: 12pt;">Full Journey Timeline</h3>
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Date</th>
+      <th>Type</th>
+      <th>Source App</th>
+      <th>Reference</th>
+      <th>Details</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for link in timeline %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td>{{ link.occurred_at|date:"d M Y, H:i" }}</td>
+      <td>{{ link.link_type }}</td>
+      <td>{{ link.source_app }}</td>
+      <td style="font-family: monospace; font-size: 8pt;">{{ link.source_ref|truncatechars:20 }}</td>
+      <td>{{ link.metadata }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="6" class="text-center">No traceability events recorded.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

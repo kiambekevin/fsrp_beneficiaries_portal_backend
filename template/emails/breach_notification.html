@@ -1,0 +1,40 @@
+{% extends "emails/base_email.html" %}
+{% block title %}Security Incident Notification{% endblock %}
+{% block header_title %}Security Incident Notice{% endblock %}
+
+{% block content %}
+<h2>Dear {{ user.full_name }},</h2>
+
+<div class="info-box alert-danger">
+  <strong>⚠ Important Security Notification</strong><br>
+  This email is to inform you of a security incident that may affect your personal data.
+</div>
+
+<p>
+  On <strong>{{ incident.detected_at|date:"d M Y, H:i" }}</strong>, we detected a security incident 
+  classified as <strong>{{ incident.severity|upper }}</strong> severity.
+</p>
+
+<h3>What Happened</h3>
+<p>{{ incident.description }}</p>
+
+<h3>What We Are Doing</h3>
+<p>{{ incident.remediation }}</p>
+
+<h3>What You Should Do</h3>
+<ul>
+  <li>Monitor your accounts for any unusual activity</li>
+  <li>Do not share passwords or PINs with anyone</li>
+  <li>Contact our DPO if you have concerns</li>
+</ul>
+
+<p>
+  This incident has been reported to the <strong>Office of the Data Protection Commissioner (ODPC)</strong>
+  as required by Section 43 of the DPA 2019.
+</p>
+
+<p>
+  DPO Contact: <a href="mailto:dpo@fsrp.go.ke">dpo@fsrp.go.ke</a><br>
+  Incident Reference: {{ incident.incident_id }}
+</p>
+{% endblock %}

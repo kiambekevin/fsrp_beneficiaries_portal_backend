@@ -1,0 +1,60 @@
+{% extends "reports/base_report.html" %}
+{% block title %}Beneficiary List Report{% endblock %}
+{% block report_title %}Beneficiary List Report{% endblock %}
+{% block report_subtitle %}FSRP Kenya | Beneficiary Registry{% endblock %}
+
+{% block kpis %}
+<div class="kpi-row">
+  <div class="kpi-card">
+    <h4>Total Beneficiaries</h4>
+    <p>{{ total_count|default:"|" }}</p>
+  </div>
+  <div class="kpi-card">
+    <h4>Female</h4>
+    <p>{{ female_count|default:"|" }}</p>
+  </div>
+  <div class="kpi-card">
+    <h4>Youth (18–35)</h4>
+    <p>{{ youth_count|default:"|" }}</p>
+  </div>
+  <div class="kpi-card">
+    <h4>Verified KYC</h4>
+    <p>{{ verified_count|default:"|" }}</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block content %}
+<table>
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>FUBT</th>
+      <th>County</th>
+      <th>Ward</th>
+      <th>Gender</th>
+      <th>Age Cohort</th>
+      <th>Value Chain</th>
+      <th>KIAMIS Status</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for b in beneficiaries %}
+    <tr>
+      <td>{{ forloop.counter }}</td>
+      <td style="font-family: monospace; font-size: 8pt;">{{ b.fubt }}</td>
+      <td>{{ b.county_code }}</td>
+      <td>{{ b.ward|default:"|" }}</td>
+      <td class="text-center">{{ b.gender|default:"|" }}</td>
+      <td>{{ b.age_cohort|default:"|" }}</td>
+      <td>{{ b.primary_value_chain|default:"|" }}</td>
+      <td class="text-center">{{ b.kiamis_status }}</td>
+    </tr>
+    {% empty %}
+    <tr>
+      <td colspan="8" class="text-center">No beneficiaries found matching the filters.</td>
+    </tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends "emails/base_email.html" %}
+{% block title %}Data Subject Request Received{% endblock %}
+{% block header_title %}DSR Acknowledged{% endblock %}
+
+{% block content %}
+<h2>Hello {{ user.full_name }},</h2>
+<p>We have received your Data Subject Request under the <strong>Kenya Data Protection Act, 2019</strong>.</p>
+
+<div class="info-box">
+  <strong>Request Reference: {{ dsr.request_id }}</strong><br>
+  Type: {{ dsr.get_request_type_display }}<br>
+  Submitted: {{ dsr.submitted_at|date:"d M Y, H:i" }}<br>
+  <strong>SLA Deadline: {{ dsr.sla_deadline|date:"d M Y" }}</strong>
+</div>
+
+<p>Under Section 26 of the DPA, we will respond to your request within <strong>30 days</strong>.</p>
+
+<p style="font-size: 13px; color: #5f6e65;">
+  For inquiries, contact our Data Protection Officer at 
+  <a href="mailto:dpo@fsrp.go.ke">dpo@fsrp.go.ke</a>.
+</p>
+{% endblock %}

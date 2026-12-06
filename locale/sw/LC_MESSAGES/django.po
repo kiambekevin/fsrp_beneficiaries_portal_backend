@@ -1,0 +1,145 @@
+# Kiswahili (Swahili) | FSRP Kenya
+msgid ""
+msgstr ""
+"Project-Id-Version: FSRP Kenya 1.0\n"
+"Language: sw\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+# --- Navigation & Layout ---
+msgid "Dashboard"
+msgstr "Dashibodi"
+
+msgid "Beneficiaries"
+msgstr "Wanufaika"
+
+msgid "Cooperatives"
+msgstr "Vyama vya Ushirika"
+
+msgid "Interventions"
+msgstr "Uingiliaji kati"
+
+msgid "Advisories"
+msgstr "Ushauri"
+
+msgid "Reports"
+msgstr "Ripoti"
+
+msgid "Analytics"
+msgstr "Uchambuzi"
+
+msgid "Logout"
+msgstr "Toka"
+
+msgid "Login"
+msgstr "Ingia"
+
+# --- KPI Labels ---
+msgid "Total Beneficiaries"
+msgstr "Jumla ya Wanufaika"
+
+msgid "Service Reach"
+msgstr "Ufikiaji wa Huduma"
+
+msgid "Active SACCOs"
+msgstr "SACCO Hai"
+
+msgid "Active FPOs"
+msgstr "FPO Hai"
+
+msgid "Female"
+msgstr "Wanawake"
+
+msgid "Male"
+msgstr "Wanaume"
+
+msgid "Youth (18-35)"
+msgstr "Vijana (18-35)"
+
+# --- Interventions ---
+msgid "Vaccination"
+msgstr "Chanjo"
+
+msgid "Soil Sampling"
+msgstr "Sampuli za Udongo"
+
+msgid "Fertilizer Recommendation"
+msgstr "Mapendekezo ya Mbolea"
+
+msgid "Market Linkage"
+msgstr "Unganisho la Soko"
+
+msgid "FLID Enrollment"
+msgstr "Usajili wa FLID"
+
+msgid "CIG Membership"
+msgstr "Uanachama wa CIG"
+
+msgid "Extension Service"
+msgstr "Huduma ya Ugani"
+
+# --- Status Labels ---
+msgid "Delivered"
+msgstr "Imewasilishwa"
+
+msgid "Pending"
+msgstr "Inasubiri"
+
+msgid "Verified"
+msgstr "Imethibitishwa"
+
+msgid "Rejected"
+msgstr "Imekataliwa"
+
+msgid "Active"
+msgstr "Hai"
+
+msgid "Inactive"
+msgstr "Si Hai"
+
+# --- Reports ---
+msgid "Download Report"
+msgstr "Pakua Ripoti"
+
+msgid "Report Generated Successfully"
+msgstr "Ripoti Imezalishwa kwa Mafanikio"
+
+msgid "Export to CSV"
+msgstr "Hamisha kwenda CSV"
+
+msgid "Export to Excel"
+msgstr "Hamisha kwenda Excel"
+
+msgid "This link expires in 24 hours"
+msgstr "Kiungo hiki kitaisha baada ya saa 24"
+
+# --- Consent & Privacy ---
+msgid "Data Protection"
+msgstr "Ulinzi wa Data"
+
+msgid "Privacy Policy"
+msgstr "Sera ya Faragha"
+
+msgid "Consent Withdrawn"
+msgstr "Idhini Imeondolewa"
+
+msgid "Request Data Erasure"
+msgstr "Omba Kufutwa kwa Data"
+
+msgid "Data Subject Request"
+msgstr "Ombi la Mmiliki wa Data"
+
+# --- Errors ---
+msgid "An error occurred"
+msgstr "Hitilafu imetokea"
+
+msgid "Access Denied"
+msgstr "Ufikiaji Umekataliwa"
+
+msgid "Not Found"
+msgstr "Haipatikani"
+
+msgid "Session Expired"
+msgstr "Kipindi Kimeisha"

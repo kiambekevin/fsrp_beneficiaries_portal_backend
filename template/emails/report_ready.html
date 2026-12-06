@@ -1,0 +1,25 @@
+{% extends "emails/base_email.html" %}
+{% block title %}Your Report is Ready{% endblock %}
+{% block header_title %}Report Ready for Download{% endblock %}
+
+{% block content %}
+<h2>Hello {{ user.full_name }},</h2>
+<p>Your requested report has been generated successfully.</p>
+
+<div class="info-box">
+  <strong>Report Details</strong><br>
+  Type: {{ report.report_type|title }}<br>
+  Format: {{ report.file_format|upper }}<br>
+  Rows: {{ report.row_count|intcomma }}<br>
+  Size: {{ report.file_size_bytes|filesizeformat }}<br>
+  Generated: {{ report.completed_at|date:"d M Y, H:i" }} TZ
+</div>
+
+<a href="{{ download_url }}" class="btn">Download Report</a>
+
+<div class="info-box alert-warning">
+  <strong>⏱ Link Expires in 24 Hours</strong><br>
+  For data protection compliance, this download link will expire at 
+  <strong>{{ report.expires_at|date:"d M Y, H:i" }}</strong>. Download and store the file securely.
+</div>
+{% endblock %}
