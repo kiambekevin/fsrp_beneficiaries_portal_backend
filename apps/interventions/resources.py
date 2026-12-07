@@ -32,6 +32,7 @@ class DeliveryEventResource(resources.ModelResource):
             'status',
             'county_code',
             'ward',
+            'sub_county',
             'quantity',
             'unit',
             'batch_number',

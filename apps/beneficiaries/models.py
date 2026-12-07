@@ -28,7 +28,7 @@ class BeneficiaryProfile(TimeStampedModel):
     age_cohort = models.CharField(max_length=10, choices=AGE_COHORTS, blank=True)
     is_vulnerable = models.BooleanField(default=False)
 
-    primary_value_chain = models.CharField(max_length=50, blank=True, db_index=True)
+    primary_value_chain = models.CharField(max_length=450, blank=True, db_index=True)
     land_size_acres = models.DecimalField(max_digits=8, decimal_places=2, null=True, blank=True)
 
     kiamis_status = models.CharField(max_length=20, choices=KYC_STATUS, default='PENDING')
