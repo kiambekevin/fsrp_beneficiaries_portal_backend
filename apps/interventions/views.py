@@ -1,10 +1,13 @@
-from rest_framework import generics, viewsets
+from rest_framework import generics, viewsets, filters
 from rest_framework.permissions import IsAuthenticated
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
+from django_filters.rest_framework import DjangoFilterBackend
+from django.db.models import Subquery, OuterRef
 from drf_spectacular.utils import extend_schema, OpenApiParameter
 from drf_spectacular.types import OpenApiTypes
+
 from .models import (
     Program, InterventionType, DeliveryEvent, RecommendationReceipt, ReviewFlag
 )
@@ -20,6 +23,7 @@ from .filters import DeliveryEventFilter
 from .services import AnomalyDetector
 from .tasks import scan_delivery_anomalies
 from apps.core.permissions import IsAnalystOrAbove
+from apps.beneficiaries.models import BeneficiaryProfile
 
 
 class InterventionTypeListView(generics.ListAPIView):
@@ -46,6 +50,9 @@ class DeliveryEventListView(generics.ListAPIView):
     serializer_class = DeliveryEventSerializer
     permission_classes = [IsAuthenticated]
     filterset_class = DeliveryEventFilter
+
+    # --- FIX 1: Added filter_backends so search & ordering work ---
+    filter_backends = [DjangoFilterBackend, filters.SearchFilter, filters.OrderingFilter]
     search_fields = ['fubt', 'batch_number']
     ordering_fields = ['event_date', 'created_at']
 
@@ -62,7 +69,15 @@ class DeliveryEventListView(generics.ListAPIView):
         ],
     )
     def get_queryset(self):
+        # --- FIX 2: Annotate beneficiary data to eliminate N+1 queries ---
         qs = DeliveryEvent.objects.select_related('intervention_type', 'program')
+
+        profile_subquery = BeneficiaryProfile.objects.filter(fubt=OuterRef('fubt'))
+        qs = qs.annotate(
+            ben_gender=Subquery(profile_subquery.values('gender')[:1]),
+            ben_value_chain=Subquery(profile_subquery.values('primary_value_chain')[:1])
+        )
+
         if self.request.user.role == 'COUNTY_OFFICER' and self.request.user.county_code:
             qs = qs.filter(county_code=self.request.user.county_code)
         return qs

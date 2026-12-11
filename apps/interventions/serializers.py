@@ -9,6 +9,7 @@ from apps.beneficiaries.models import BeneficiaryProfile
 from apps.identity_vault.services import IdentityVaultService
 from apps.core.privacy import mask_sensitive_data
 
+
 class ProgramSerializer(serializers.ModelSerializer):
     class Meta:
         model = Program
@@ -26,12 +27,10 @@ class InterventionTypeSerializer(serializers.ModelSerializer):
         read_only_fields = ['code']
 
 
-
-
 class DeliveryEventSerializer(serializers.ModelSerializer):
     intervention_name = serializers.CharField(source='intervention_type.name', read_only=True)
     program_name = serializers.CharField(source='program.name', read_only=True, allow_null=True)
-    
+
     # --- Nested Beneficiary Fields ---
     beneficiary_name = serializers.SerializerMethodField()
     beneficiary_gender = serializers.SerializerMethodField()
@@ -45,29 +44,39 @@ class DeliveryEventSerializer(serializers.ModelSerializer):
             'county_code', 'ward',
             'quantity', 'unit', 'batch_number',
             'data_source', 'notes', 'created_at',
-            'beneficiary_name', 'beneficiary_gender', 'beneficiary_value_chain' # Include new fields
+            'beneficiary_name', 'beneficiary_gender', 'beneficiary_value_chain'
         ]
         read_only_fields = ['id', 'created_at']
 
     def get_beneficiary_name(self, obj):
-        # 1. Try to get the PII from the Vault
-        identity = IdentityVaultService.get_identity(obj.fubt)
-        name = identity.get('full_name') if identity else "Unknown"
-        
-        # 2. Mask it (e.g., "John Doe" -> "J*** D***")
-        if name and name != "Unknown":
-            return " ".join([part[0] + "*" * (len(part) - 1) for part in name.split(" ") if part])
-        return "Unknown"
+        # --- FIX 3: Defensive check against None / vault failures ---
+        try:
+            identity = IdentityVaultService.get_identity(obj.fubt)
+            if not identity:
+                return "Unknown"
+
+            name = identity.get('full_name')
+            if name and name != "Unknown":
+                # Mask name: "John Doe" -> "J*** D***"
+                return " ".join(
+                    [part[0] + "*" * (len(part) - 1) for part in name.split(" ") if part]
+                )
+            return "Unknown"
+        except Exception:
+            # If vault lookup fails for any reason, don't crash the API
+            return "Unknown"
 
     def get_beneficiary_gender(self, obj):
-        profile = BeneficiaryProfile.objects.filter(fubt=obj.fubt).first()
-        if profile and profile.gender:
-            return "Female" if profile.gender == 'F' else "Male" if profile.gender == 'M' else profile.gender
+        # --- FIX 4: Use the annotated field from the view (no extra query) ---
+        gender = getattr(obj, 'ben_gender', None)
+        if gender:
+            return "Female" if gender == 'F' else "Male" if gender == 'M' else gender
         return "|"
 
     def get_beneficiary_value_chain(self, obj):
-        profile = BeneficiaryProfile.objects.filter(fubt=obj.fubt).first()
-        return profile.primary_value_chain if profile and profile.primary_value_chain else "|"
+        # --- FIX 5: Use the annotated field from the view (no extra query) ---
+        value_chain = getattr(obj, 'ben_value_chain', None)
+        return value_chain if value_chain else "|"
 
 
 class DeliveryEventCreateSerializer(serializers.ModelSerializer):
