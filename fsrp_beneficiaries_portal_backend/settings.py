@@ -118,7 +118,7 @@ AUTH_USER_MODEL = 'accounts.CustomUser'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [BASE_DIR / 'templates'],
+        'DIRS': [BASE_DIR / 'template'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
@@ -219,7 +219,7 @@ MAILERS = {
             default='django.core.mail.backends.smtp.EmailBackend',
         ),
         'OPTIONS': {
-            'host': env('EMAIL_HOST', default='smtp.gsa.go.ke'),
+            'host': env('EMAIL_HOST', default='smtp.google.com'),
             'port': env.int('EMAIL_PORT', default=587),
             'use_tls': env.bool('EMAIL_USE_TLS', default=True),
             'use_ssl': env.bool('EMAIL_USE_SSL', default=False),
